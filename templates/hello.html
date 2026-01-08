@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>To Do List</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons CSS (obligatoire pour les icônes) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Bootstrap JS (optionnel) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container">
+
+    <!-- Logo / Titre -->
+    <a class="navbar-brand todo-title" href="#">
+    <i class="bi bi-check2-circle me-2"></i>ToDoList
+</a>
+
+    <!-- Bouton hamburger (mobile) -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Liens -->
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link  active todo-item" href="#accueil"><i class="bi bi-house-door"></i> Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link todo-item" href="#ajouter"> Ajouter</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link todo-item" href="#afficher"> Tâches</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link todo-item" href="#aide"><i class="bi bi-info-circle"></i> Aide</a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, msg in messages %}
+      <div class="alert alert-{{ category }} mt-2">
+        {{ msg }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+
+<section class="accueil" id="accueil">
+    <h2>Bienvenue sur To-Do List</h2>
+    <img src="{{ url_for('static', filename='images/To-do-list-image.jpg') }}" 
+         alt="Illustration To-Do List" class="img-fluid mt-0">
+    <p>Organisez vos tâches facilement et efficacement !</p>
+</section>
+<section id="ajouter" class="accueil">
+    <h2>Ajouter une tâche</h2>
+
+    <form action="http://127.0.0.1:5000/Ajouter" method="post">
+        <div class="mb-3">
+            <label for="tacheAjouter" class="form-label">
+                Entrer votre tâche
+            </label>
+            <input 
+                type="text" 
+                id="tacheAjouter"
+                name="tacheAjouter"
+                class="form-control"
+                
+            >
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Entrer
+        </button>
+    </form>
+</section>
+
+<section id="afficher" class="accueil">
+    <h2>Voici vos tâches</h2>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Tâche</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cle,value in taches.items() %}
+                <tr>
+                    <td>{{ cle }}</td>
+                    <td class="text-warning">{{ value }}</td>
+                    <td>
+                        <form action="http://127.0.0.1:5000/Terminer" method="post" class="d-inline">
+                        <button name="tacheTermine" value="{{ cle }}" type="submit" class="btn btn-success btn-sm me-1">
+                            Terminer
+                        </button></form>
+                        <form action="http://127.0.0.1:5000/Supprimer" method="post" class="d-inline">
+                        <button type="submit" name="tacheSupprime" value="{{ cle }}" class="btn btn-danger btn-sm">
+                            Supprimer
+                        </button></form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+<section id="aide" class="accueil">
+    <div class="card mt-4">
+  <div class="card-header bg-light text-dark">
+    Aide rapide
+  </div>
+  <div class="card-body">
+    <ul>
+      <li><strong>Ajouter :</strong> tapez une tâche puis cliquez Entrer ✅</li>
+      <li><strong>Voir :</strong> toutes vos tâches et leur statut</li>
+      <li><strong>Terminer :</strong> cliquez Terminer pour changer le statut ✅</li>
+      <li><strong>Supprimer :</strong> cliquez Supprimer ❌</li>
+      <li><strong>Navigation :</strong> utilisez la barre pour passer entre sections</li>
+    </ul>
+  </div>
+</div>
+
+</section>
+
+
+</body>
+</html>
